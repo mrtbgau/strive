@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "Strive",
+    "slug": "strive",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "strive",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0D1F1A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.strive.app",
+      "infoPlist": {
+        "UIBackgroundModes": ["location", "fetch"],
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Strive needs access to your location to track your activities, even when the app is in the background.",
+        "NSLocationWhenInUseUsageDescription": "Strive needs access to your location while using the app to track your activities.",
+        "NSLocationAlwaysUsageDescription": "Strive needs background location access for continuous activity tracking."
+      }
+    },
+    "android": {
+      "package": "com.strive.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0D1F1A"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Strive needs location access to track your activities.",
+          "locationAlwaysPermission": "Allow Strive to access your location in the background for accurate activity tracking.",
+          "locationWhenInUsePermission": "Allow Strive to access your location while using the app.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isIosBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#3DFFA2"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Strive to access your photos for your profile picture."
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}
