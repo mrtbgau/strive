@@ -35,25 +35,25 @@ export default function RegisterScreen() {
     const newErrors: typeof errors = {};
 
     if (!name.trim()) {
-      newErrors.name = 'Name is required';
+      newErrors.name = 'Le nom est requis';
     }
 
     if (!email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "L'email est requis";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = 'Please enter a valid email';
+      newErrors.email = 'Veuillez entrer un email valide';
     }
 
     if (!password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = 'Le mot de passe est requis';
     } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
+      newErrors.password = 'Le mot de passe doit contenir au moins 6 caractères';
     }
 
     if (!confirmPassword) {
-      newErrors.confirmPassword = 'Please confirm your password';
+      newErrors.confirmPassword = 'Veuillez confirmer votre mot de passe';
     } else if (password !== confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match';
+      newErrors.confirmPassword = 'Les mots de passe ne correspondent pas';
     }
 
     setErrors(newErrors);
@@ -68,8 +68,8 @@ export default function RegisterScreen() {
       router.replace('/(app)/(tabs)');
     } catch (error) {
       Alert.alert(
-        'Registration Failed',
-        error instanceof Error ? error.message : 'An error occurred'
+        "Échec de l'inscription",
+        error instanceof Error ? error.message : 'Une erreur est survenue'
       );
     }
   };
@@ -91,13 +91,13 @@ export default function RegisterScreen() {
             >
               <Ionicons name="arrow-back" size={24} color={colors.textPrimary} />
             </TouchableOpacity>
-            <Text style={styles.title}>Sign Up</Text>
+            <Text style={styles.title}>Inscription</Text>
             <View style={styles.placeholder} />
           </View>
 
           <View style={styles.form}>
             <Input
-              placeholder="Name"
+              placeholder="Nom"
               value={name}
               onChangeText={setName}
               autoComplete="name"
@@ -114,7 +114,7 @@ export default function RegisterScreen() {
             />
 
             <Input
-              placeholder="Password"
+              placeholder="Mot de passe"
               value={password}
               onChangeText={setPassword}
               isPassword
@@ -123,7 +123,7 @@ export default function RegisterScreen() {
             />
 
             <Input
-              placeholder="Confirm Password"
+              placeholder="Confirmer le mot de passe"
               value={confirmPassword}
               onChangeText={setConfirmPassword}
               isPassword
@@ -132,7 +132,7 @@ export default function RegisterScreen() {
             />
 
             <Button
-              title="Sign Up"
+              title="S'inscrire"
               onPress={handleRegister}
               loading={isLoading}
               style={styles.registerButton}
@@ -142,8 +142,8 @@ export default function RegisterScreen() {
           <View style={styles.footer}>
             <TouchableOpacity onPress={() => router.push('/(auth)/login')}>
               <Text style={styles.footerText}>
-                Already have an account?{' '}
-                <Text style={styles.footerLink}>Log In</Text>
+                Vous avez déjà un compte ?{' '}
+                <Text style={styles.footerLink}>Se connecter</Text>
               </Text>
             </TouchableOpacity>
           </View>

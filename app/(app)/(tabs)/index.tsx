@@ -20,10 +20,10 @@ import { colors, spacing, fontSize, fontWeight, borderRadius } from '@/utils/the
 type FilterType = 'all' | ActivityType;
 
 const filters: { key: FilterType; label: string }[] = [
-  { key: 'all', label: 'All' },
-  { key: 'running', label: 'Running' },
-  { key: 'cycling', label: 'Cycling' },
-  { key: 'walking', label: 'Walking' },
+  { key: 'all', label: 'Toutes' },
+  { key: 'running', label: 'Course' },
+  { key: 'cycling', label: 'Vélo' },
+  { key: 'walking', label: 'Marche' },
 ];
 
 export default function HomeScreen() {
@@ -88,7 +88,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.title}>Activities</Text>
+        <Text style={styles.title}>Activités</Text>
         <TouchableOpacity
           style={styles.addButton}
           onPress={() => router.push('/(app)/(tabs)/record')}
@@ -108,35 +108,35 @@ export default function HomeScreen() {
           />
         }
       >
-        <Text style={styles.sectionTitle}>Summary</Text>
+        <Text style={styles.sectionTitle}>Résumé</Text>
 
         <View style={styles.statsGrid}>
           <View style={styles.statsRow}>
             <StatsCard
-              label="Total Distance"
+              label="Distance totale"
               value={formatDistance(stats?.totalDistanceMeters ?? 0)}
             />
             <View style={{ width: spacing.md }} />
             <StatsCard
-              label="Total Time"
+              label="Temps total"
               value={formatDuration(stats?.totalDurationMs ?? 0)}
             />
           </View>
           <View style={[styles.statsRow, { marginTop: spacing.md }]}>
             <StatsCard
-              label="Average Speed"
+              label="Vitesse moyenne"
               value={formatSpeed(stats?.averageSpeedMps ?? 0)}
             />
             <View style={{ width: spacing.md }} />
             <StatsCard
-              label="Number of Activities"
+              label="Nombre d'activités"
               value={String(stats?.totalActivities ?? 0)}
             />
           </View>
         </View>
 
         <Text style={[styles.sectionTitle, { marginTop: spacing.xl }]}>
-          Past Activities
+          Activités passées
         </Text>
 
         <ScrollView
@@ -158,9 +158,9 @@ export default function HomeScreen() {
         <View style={styles.activitiesList}>
           {activities.length === 0 ? (
             <View style={styles.emptyState}>
-              <Text style={styles.emptyText}>No activities yet</Text>
+              <Text style={styles.emptyText}>Aucune activité</Text>
               <Text style={styles.emptySubtext}>
-                Start recording to see your activities here
+                Commencez un enregistrement pour voir vos activités ici
               </Text>
             </View>
           ) : (

@@ -18,9 +18,9 @@
       "bundleIdentifier": "com.strive.app",
       "infoPlist": {
         "UIBackgroundModes": ["location", "fetch"],
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "Strive needs access to your location to track your activities, even when the app is in the background.",
-        "NSLocationWhenInUseUsageDescription": "Strive needs access to your location while using the app to track your activities.",
-        "NSLocationAlwaysUsageDescription": "Strive needs background location access for continuous activity tracking."
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Strive a besoin d'accéder à votre position pour suivre vos activités, même en arrière-plan.",
+        "NSLocationWhenInUseUsageDescription": "Strive a besoin d'accéder à votre position pendant l'utilisation de l'application pour suivre vos activités.",
+        "NSLocationAlwaysUsageDescription": "Strive a besoin de l'accès à la localisation en arrière-plan pour un suivi continu des activités."
       }
     },
     "android": {
@@ -47,9 +47,9 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Strive needs location access to track your activities.",
-          "locationAlwaysPermission": "Allow Strive to access your location in the background for accurate activity tracking.",
-          "locationWhenInUsePermission": "Allow Strive to access your location while using the app.",
+          "locationAlwaysAndWhenInUsePermission": "Strive a besoin d'accéder à votre position pour suivre vos activités.",
+          "locationAlwaysPermission": "Autorisez Strive à accéder à votre position en arrière-plan pour un suivi précis des activités.",
+          "locationWhenInUsePermission": "Autorisez Strive à accéder à votre position pendant l'utilisation de l'application.",
           "isAndroidBackgroundLocationEnabled": true,
           "isIosBackgroundLocationEnabled": true
         }
@@ -64,7 +64,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Strive to access your photos for your profile picture."
+          "photosPermission": "Autorisez Strive à accéder à vos photos pour votre photo de profil."
         }
       ],
       "expo-secure-store",

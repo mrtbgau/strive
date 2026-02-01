@@ -91,10 +91,10 @@ export default function ActivityDetailsScreen() {
 
   const formatDate = (timestamp: number): string => {
     const date = new Date(timestamp);
-    return date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
+    return date.toLocaleDateString('fr-FR', {
+      weekday: 'long',
       day: 'numeric',
+      month: 'long',
       year: 'numeric',
     });
   };
@@ -119,11 +119,11 @@ export default function ActivityDetailsScreen() {
           >
             <Ionicons name="arrow-back" size={24} color={colors.textPrimary} />
           </TouchableOpacity>
-          <Text style={styles.title}>Activity Details</Text>
+          <Text style={styles.title}>Détails de l'activité</Text>
           <View style={styles.placeholder} />
         </View>
         <View style={styles.errorContainer}>
-          <Text style={styles.errorText}>Activity not found</Text>
+          <Text style={styles.errorText}>Activité introuvable</Text>
         </View>
       </SafeAreaView>
     );
@@ -143,7 +143,7 @@ export default function ActivityDetailsScreen() {
         >
           <Ionicons name="arrow-back" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
-        <Text style={styles.title}>Activity Details</Text>
+        <Text style={styles.title}>Détails de l'activité</Text>
         <View style={styles.placeholder} />
       </View>
 
@@ -169,12 +169,12 @@ export default function ActivityDetailsScreen() {
               <>
                 <Marker
                   coordinate={routeCoordinates[0]}
-                  title="Start"
+                  title="Départ"
                   pinColor="green"
                 />
                 <Marker
                   coordinate={routeCoordinates[routeCoordinates.length - 1]}
-                  title="End"
+                  title="Arrivée"
                   pinColor="red"
                 />
               </>
@@ -183,7 +183,7 @@ export default function ActivityDetailsScreen() {
         </View>
 
         <View style={styles.summaryContainer}>
-          <Text style={styles.sectionTitle}>Summary</Text>
+          <Text style={styles.sectionTitle}>Résumé</Text>
           <Text style={styles.dateText}>{formatDate(activity.startTime)}</Text>
 
           <View style={styles.statsRow}>
@@ -197,7 +197,7 @@ export default function ActivityDetailsScreen() {
 
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
-              <Text style={styles.statLabel}>Duration</Text>
+              <Text style={styles.statLabel}>Durée</Text>
               <Text style={styles.statValue}>
                 {formatDurationLong(activity.activeDurationMs)}
               </Text>
@@ -206,7 +206,7 @@ export default function ActivityDetailsScreen() {
 
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
-              <Text style={styles.statLabel}>Average Speed</Text>
+              <Text style={styles.statLabel}>Vitesse moyenne</Text>
               <Text style={styles.statValue}>
                 {(activity.averageSpeedMps * 3.6).toFixed(1)} km/h
               </Text>
@@ -216,7 +216,7 @@ export default function ActivityDetailsScreen() {
           {activity.averagePaceSecPerKm && (
             <View style={styles.statsRow}>
               <View style={styles.statItem}>
-                <Text style={styles.statLabel}>Average Pace</Text>
+                <Text style={styles.statLabel}>Allure moyenne</Text>
                 <Text style={styles.statValue}>
                   {GpsCalculations.formatPace(activity.averagePaceSecPerKm)} /km
                 </Text>
@@ -226,7 +226,7 @@ export default function ActivityDetailsScreen() {
 
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
-              <Text style={styles.statLabel}>Max Speed</Text>
+              <Text style={styles.statLabel}>Vitesse max</Text>
               <Text style={styles.statValue}>
                 {(activity.maxSpeedMps * 3.6).toFixed(1)} km/h
               </Text>

@@ -81,7 +81,7 @@ export default function RecordScreen() {
 
   const handleStart = async () => {
     if (!user) {
-      Alert.alert('Error', 'Please log in to start recording');
+      Alert.alert('Erreur', "Veuillez vous connecter pour commencer l'enregistrement");
       return;
     }
 
@@ -90,8 +90,8 @@ export default function RecordScreen() {
       const result = await locationService.requestPermissions();
       if (result.locationForeground !== 'granted') {
         Alert.alert(
-          'Permission Required',
-          'Location permission is required to record activities.'
+          'Permission requise',
+          'La permission de localisation est nécessaire pour enregistrer les activités.'
         );
         return;
       }
@@ -100,15 +100,15 @@ export default function RecordScreen() {
     try {
       await startRecording(user.id, activityType);
     } catch (error) {
-      Alert.alert('Error', 'Failed to start recording');
+      Alert.alert('Erreur', "Impossible de démarrer l'enregistrement");
     }
   };
 
   const handleStop = async () => {
-    Alert.alert('Stop Recording', 'Are you sure you want to stop?', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert("Arrêter l'enregistrement", 'Êtes-vous sûr de vouloir arrêter ?', [
+      { text: 'Annuler', style: 'cancel' },
       {
-        text: 'Stop',
+        text: 'Arrêter',
         style: 'destructive',
         onPress: async () => {
           const activity = await stopRecording();
@@ -148,7 +148,7 @@ export default function RecordScreen() {
         >
           <Ionicons name="arrow-back" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
-        <Text style={styles.title}>GPS Tracking</Text>
+        <Text style={styles.title}>Suivi GPS</Text>
         <View style={styles.placeholder} />
       </View>
 
@@ -180,7 +180,7 @@ export default function RecordScreen() {
       <View style={styles.statsContainer}>
         <View style={styles.statsRow}>
           <StatsCard
-            label="Time"
+            label="Temps"
             value={GpsCalculations.formatDuration(
               recording.isRecording ? elapsedTime : 0
             )}
@@ -193,7 +193,7 @@ export default function RecordScreen() {
         </View>
 
         <StatsCard
-          label="Speed"
+          label="Vitesse"
           value={GpsCalculations.formatSpeed(recording.currentSpeed)}
           fullWidth
           style={{ marginTop: spacing.md }}

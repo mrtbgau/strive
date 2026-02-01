@@ -45,11 +45,11 @@ export default function ProfileScreen() {
     if (permissions.locationForeground === 'granted') {
       // Open settings to revoke permission
       Alert.alert(
-        'Location Permission',
-        'To disable location access, please go to your device settings.',
+        'Permission de localisation',
+        "Pour désactiver l'accès à la localisation, veuillez aller dans les paramètres de votre appareil.",
         [
-          { text: 'Cancel', style: 'cancel' },
-          { text: 'Open Settings', onPress: () => Linking.openSettings() },
+          { text: 'Annuler', style: 'cancel' },
+          { text: 'Ouvrir les paramètres', onPress: () => Linking.openSettings() },
         ]
       );
     } else {
@@ -66,7 +66,7 @@ export default function ProfileScreen() {
 
   const handleSaveEdit = async () => {
     if (!editValue.trim()) {
-      Alert.alert('Error', `${editField === 'name' ? 'Name' : 'Email'} cannot be empty`);
+      Alert.alert('Erreur', `${editField === 'name' ? 'Le nom' : "L'email"} ne peut pas être vide`);
       return;
     }
 
@@ -75,17 +75,17 @@ export default function ProfileScreen() {
       setEditModalVisible(false);
     } catch (error) {
       Alert.alert(
-        'Error',
-        error instanceof Error ? error.message : 'Failed to update profile'
+        'Erreur',
+        error instanceof Error ? error.message : 'Impossible de mettre à jour le profil'
       );
     }
   };
 
   const handleLogout = () => {
-    Alert.alert('Logout', 'Are you sure you want to logout?', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert('Déconnexion', 'Êtes-vous sûr de vouloir vous déconnecter ?', [
+      { text: 'Annuler', style: 'cancel' },
       {
-        text: 'Logout',
+        text: 'Déconnexion',
         style: 'destructive',
         onPress: async () => {
           await logout();
@@ -104,18 +104,18 @@ export default function ProfileScreen() {
         >
           <Ionicons name="arrow-back" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
-        <Text style={styles.title}>Settings</Text>
+        <Text style={styles.title}>Paramètres</Text>
         <View style={styles.placeholder} />
       </View>
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.sectionTitle}>Personal Information</Text>
+        <Text style={styles.sectionTitle}>Informations personnelles</Text>
 
         <View style={styles.infoRow}>
           <View>
-            <Text style={styles.infoLabel}>Name</Text>
+            <Text style={styles.infoLabel}>Nom</Text>
             <TouchableOpacity onPress={() => handleEdit('name')}>
-              <Text style={styles.editLink}>Edit</Text>
+              <Text style={styles.editLink}>Modifier</Text>
             </TouchableOpacity>
           </View>
           <Text style={styles.infoValue}>{user?.name ?? '-'}</Text>
@@ -125,7 +125,7 @@ export default function ProfileScreen() {
           <View>
             <Text style={styles.infoLabel}>Email</Text>
             <TouchableOpacity onPress={() => handleEdit('email')}>
-              <Text style={styles.editLink}>Edit</Text>
+              <Text style={styles.editLink}>Modifier</Text>
             </TouchableOpacity>
           </View>
           <Text style={styles.infoValue} numberOfLines={1} ellipsizeMode="middle">
@@ -138,15 +138,15 @@ export default function ProfileScreen() {
         </Text>
 
         <Toggle
-          label="Location"
-          description="Allow the app to access your position"
+          label="Localisation"
+          description="Autoriser l'application à accéder à votre position"
           value={permissions.locationForeground === 'granted'}
           onValueChange={handleToggleLocation}
         />
 
         <View style={styles.logoutContainer}>
           <Button
-            title="Logout"
+            title="Déconnexion"
             variant="secondary"
             onPress={handleLogout}
             loading={isLoading}
@@ -163,14 +163,14 @@ export default function ProfileScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>
-              Edit {editField === 'name' ? 'Name' : 'Email'}
+              Modifier {editField === 'name' ? 'le nom' : "l'email"}
             </Text>
 
             <TextInput
               style={styles.modalInput}
               value={editValue}
               onChangeText={setEditValue}
-              placeholder={editField === 'name' ? 'Enter name' : 'Enter email'}
+              placeholder={editField === 'name' ? 'Entrez le nom' : "Entrez l'email"}
               placeholderTextColor={colors.inputPlaceholder}
               autoCapitalize={editField === 'name' ? 'words' : 'none'}
               keyboardType={editField === 'email' ? 'email-address' : 'default'}
@@ -182,13 +182,13 @@ export default function ProfileScreen() {
                 style={styles.modalCancelButton}
                 onPress={() => setEditModalVisible(false)}
               >
-                <Text style={styles.modalCancelText}>Cancel</Text>
+                <Text style={styles.modalCancelText}>Annuler</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.modalSaveButton}
                 onPress={handleSaveEdit}
               >
-                <Text style={styles.modalSaveText}>Save</Text>
+                <Text style={styles.modalSaveText}>Enregistrer</Text>
               </TouchableOpacity>
             </View>
           </View>

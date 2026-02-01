@@ -10,10 +10,10 @@ interface ActivityCardProps {
 }
 
 const typeLabels: Record<Activity['type'], string> = {
-  running: 'Running',
-  walking: 'Walking',
-  cycling: 'Cycling',
-  hiking: 'Hiking',
+  running: 'Course',
+  walking: 'Marche',
+  cycling: 'Vélo',
+  hiking: 'Randonnée',
 };
 
 export function ActivityCard({ activity, onPress }: ActivityCardProps) {

@@ -40,7 +40,7 @@ export function Input({
             style={styles.toggleButton}
             onPress={() => setIsSecure(!isSecure)}
           >
-            <Text style={styles.toggleText}>{isSecure ? 'Show' : 'Hide'}</Text>
+            <Text style={styles.toggleText}>{isSecure ? 'Afficher' : 'Masquer'}</Text>
           </TouchableOpacity>
         )}
       </View>

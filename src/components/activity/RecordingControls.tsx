@@ -27,7 +27,7 @@ export function RecordingControls({
             onPress={onStart}
             activeOpacity={0.8}
           >
-            <Text style={styles.startButtonText}>Start</Text>
+            <Text style={styles.startButtonText}>Démarrer</Text>
           </TouchableOpacity>
         ) : (
           <>
@@ -37,7 +37,7 @@ export function RecordingControls({
                 onPress={onResume}
                 activeOpacity={0.8}
               >
-                <Text style={styles.startButtonText}>Resume</Text>
+                <Text style={styles.startButtonText}>Reprendre</Text>
               </TouchableOpacity>
             ) : (
               <TouchableOpacity
@@ -54,7 +54,7 @@ export function RecordingControls({
 
       {isRecording && (
         <TouchableOpacity style={styles.stopButton} onPress={onStop}>
-          <Text style={styles.stopButtonText}>Stop</Text>
+          <Text style={styles.stopButtonText}>Arrêter</Text>
         </TouchableOpacity>
       )}
     </View>
