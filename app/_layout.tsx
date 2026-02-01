@@ -6,6 +6,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useAuthStore } from '@/store/authStore';
 import { colors } from '@/utils/theme';
 
+// Import to register background task at module level
+import '@/services/location';
+
 function LoadingScreen() {
   return (
     <View style={styles.loading}>
