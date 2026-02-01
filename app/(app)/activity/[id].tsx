@@ -11,7 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import MapView, { Polyline, Marker, PROVIDER_GOOGLE, Region } from 'react-native-maps';
+import MapView, { Polyline, Marker, Region } from 'react-native-maps';
 import { databaseService } from '@/services/database/DatabaseService';
 import { GpsCalculations } from '@/services/location';
 import { Activity, GpsPoint } from '@/types/models';
@@ -152,7 +152,6 @@ export default function ActivityDetailsScreen() {
           <MapView
             ref={mapRef}
             style={styles.map}
-            provider={PROVIDER_GOOGLE}
             initialRegion={getInitialRegion()}
             scrollEnabled={true}
             zoomEnabled={true}
