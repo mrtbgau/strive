@@ -67,7 +67,8 @@
           "photosPermission": "Allow Strive to access your photos for your profile picture."
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "react-native-maps"
     ]
   }
 }
