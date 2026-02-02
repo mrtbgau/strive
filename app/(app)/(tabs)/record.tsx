@@ -15,6 +15,7 @@ import { StatsCard, RecordingControls } from '@/components/activity';
 import { useActivityStore } from '@/store/activityStore';
 import { useAuthStore } from '@/store/authStore';
 import { locationService, GpsCalculations } from '@/services/location';
+import { useNotificationActions } from '@/hooks/useNotificationActions';
 import { ActivityType } from '@/types/models';
 import { colors, spacing, fontSize, fontWeight, borderRadius } from '@/utils/theme';
 
@@ -27,6 +28,9 @@ export default function RecordScreen() {
   const { user } = useAuthStore();
   const { recording, startRecording, pauseRecording, resumeRecording, stopRecording } =
     useActivityStore();
+
+  // Connect notification actions to store
+  useNotificationActions();
 
   const [currentLocation, setCurrentLocation] = useState<{
     latitude: number;

@@ -8,6 +8,10 @@ import {
 } from '@/types/models';
 import { databaseService } from '@/services/database/DatabaseService';
 import { locationService, GpsCalculations } from '@/services/location';
+import { notificationService } from '@/services/notification';
+
+const NOTIFICATION_UPDATE_INTERVAL_MS = 5000; // Update notification every 5 seconds
+let lastNotificationUpdate = 0;
 
 interface ActivityStore {
   // Recording state
@@ -67,6 +71,9 @@ export const useActivityStore = create<ActivityStore>((set, get) => ({
     // Start location tracking
     await locationService.startTracking(activityId);
 
+    // Show notification
+    await notificationService.showActivityNotification(0, 0, false);
+
     set({
       recording: {
         ...initialRecordingState,
@@ -79,6 +86,13 @@ export const useActivityStore = create<ActivityStore>((set, get) => ({
   pauseRecording: () => {
     const { recording } = get();
     if (!recording.isRecording || recording.isPaused) return;
+
+    // Update notification to paused state
+    notificationService.showActivityNotification(
+      recording.currentDistance,
+      recording.currentDuration,
+      true
+    );
 
     set({
       recording: {
@@ -97,6 +111,13 @@ export const useActivityStore = create<ActivityStore>((set, get) => ({
       ? Date.now() - recording.pauseStartTime
       : 0;
 
+    // Update notification to recording state
+    notificationService.showActivityNotification(
+      recording.currentDistance,
+      recording.currentDuration,
+      false
+    );
+
     set({
       recording: {
         ...recording,
@@ -114,6 +135,9 @@ export const useActivityStore = create<ActivityStore>((set, get) => ({
     // Stop location tracking
     await locationService.stopTracking();
     locationService.setLocationCallback(null);
+
+    // Dismiss notification
+    await notificationService.dismissActivityNotification();
 
     const now = Date.now();
     const { liveGpsPoints, totalPausedTime, currentActivity } = recording;
@@ -171,6 +195,16 @@ export const useActivityStore = create<ActivityStore>((set, get) => ({
       currentDistance,
       activeDuration
     );
+
+    // Throttled notification update
+    if (now - lastNotificationUpdate >= NOTIFICATION_UPDATE_INTERVAL_MS) {
+      lastNotificationUpdate = now;
+      notificationService.showActivityNotification(
+        currentDistance,
+        activeDuration,
+        false
+      );
+    }
 
     set({
       recording: {

@@ -8,6 +8,7 @@ import { colors } from '@/utils/theme';
 
 // Import to register background task at module level
 import '@/services/location';
+import { notificationService } from '@/services/notification';
 
 function LoadingScreen() {
   return (
@@ -22,6 +23,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     initialize();
+    notificationService.initialize();
   }, [initialize]);
 
   if (!isInitialized) {
