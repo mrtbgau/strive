@@ -9,7 +9,9 @@
       "Bash(npm install:*)",
       "Bash(npx tsc:*)",
       "WebFetch(domain:www.npmjs.com)",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(npx expo export:*)",
+      "Bash(git status:*)"
     ]
   }
 }
