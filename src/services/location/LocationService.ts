@@ -1,10 +1,10 @@
-import * as Location from 'expo-location';
-import * as TaskManager from 'expo-task-manager';
-import * as Crypto from 'expo-crypto';
-import { GpsPoint, PermissionStatus } from '@/types/models';
-import { GpsCalculations } from './GpsCalculations';
+import { GpsPoint, PermissionStatus } from "@/types/models";
+import * as Crypto from "expo-crypto";
+import * as Location from "expo-location";
+import * as TaskManager from "expo-task-manager";
+import { GpsCalculations } from "./GpsCalculations";
 
-export const BACKGROUND_LOCATION_TASK = 'strive-background-location';
+export const BACKGROUND_LOCATION_TASK = "strive-background-location";
 
 // Configuration constants matching requirements
 export const LOCATION_CONFIG = {
@@ -36,11 +36,11 @@ class LocationService {
     // Request foreground first
     const foreground = await Location.requestForegroundPermissionsAsync();
 
-    if (foreground.status !== 'granted') {
+    if (foreground.status !== "granted") {
       return {
-        locationForeground: 'denied',
-        locationBackground: 'denied',
-        notifications: 'undetermined',
+        locationForeground: "denied",
+        locationBackground: "denied",
+        notifications: "undetermined",
       };
     }
 
@@ -48,9 +48,9 @@ class LocationService {
     const background = await Location.requestBackgroundPermissionsAsync();
 
     return {
-      locationForeground: foreground.status as 'granted' | 'denied',
-      locationBackground: background.status as 'granted' | 'denied',
-      notifications: 'undetermined',
+      locationForeground: foreground.status as "granted" | "denied",
+      locationBackground: background.status as "granted" | "denied",
+      notifications: "undetermined",
     };
   }
 
@@ -59,9 +59,15 @@ class LocationService {
     const background = await Location.getBackgroundPermissionsAsync();
 
     return {
-      locationForeground: foreground.status as 'granted' | 'denied' | 'undetermined',
-      locationBackground: background.status as 'granted' | 'denied' | 'undetermined',
-      notifications: 'undetermined',
+      locationForeground: foreground.status as
+        | "granted"
+        | "denied"
+        | "undetermined",
+      locationBackground: background.status as
+        | "granted"
+        | "denied"
+        | "undetermined",
+      notifications: "undetermined",
     };
   }
 
@@ -93,17 +99,17 @@ class LocationService {
       },
       (location) => {
         this.processLocationUpdate(location);
-      }
+      },
     );
 
     // Start background location updates
     const isBackgroundDefined = await TaskManager.isTaskDefined(
-      BACKGROUND_LOCATION_TASK
+      BACKGROUND_LOCATION_TASK,
     );
 
     if (isBackgroundDefined) {
       const isRunning = await Location.hasStartedLocationUpdatesAsync(
-        BACKGROUND_LOCATION_TASK
+        BACKGROUND_LOCATION_TASK,
       );
 
       if (!isRunning) {
@@ -112,9 +118,9 @@ class LocationService {
           timeInterval: LOCATION_CONFIG.MOVING_INTERVAL_MS,
           distanceInterval: LOCATION_CONFIG.MIN_DISTANCE_METERS,
           foregroundService: {
-            notificationTitle: 'Strive - Recording Activity',
-            notificationBody: 'Your activity is being tracked',
-            notificationColor: '#3DFFA2',
+            notificationTitle: "Strive - Enregistrement d'activité",
+            notificationBody: "Votre activité est en cours de suivi",
+            notificationColor: "#3DFFA2",
           },
           pausesUpdatesAutomatically: false,
           activityType: Location.ActivityType.Fitness,
@@ -137,13 +143,13 @@ class LocationService {
     // Stop background updates
     try {
       const isRunning = await Location.hasStartedLocationUpdatesAsync(
-        BACKGROUND_LOCATION_TASK
+        BACKGROUND_LOCATION_TASK,
       );
       if (isRunning) {
         await Location.stopLocationUpdatesAsync(BACKGROUND_LOCATION_TASK);
       }
     } catch (error) {
-      console.log('Error stopping background location:', error);
+      console.log("Error stopping background location:", error);
     }
   }
 
@@ -156,7 +162,7 @@ class LocationService {
         this.lastPoint.latitude,
         this.lastPoint.longitude,
         location.coords.latitude,
-        location.coords.longitude
+        location.coords.longitude,
       );
 
       if (distance < LOCATION_CONFIG.MIN_DISTANCE_METERS) {
